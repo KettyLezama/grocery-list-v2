@@ -8,7 +8,7 @@ export async function GET() {
     `SELECT i.*, s.name as section_name
      FROM items i
      LEFT JOIN sections s ON i.section_id = s.id
-     ORDER BY s.sort_order, s.name, i.is_checked, i.name`
+     ORDER BY s.sort_order, s.name, i.is_checked, i.sort_order, i.name`
   );
   return NextResponse.json(result.rows.map(rowToItem));
 }

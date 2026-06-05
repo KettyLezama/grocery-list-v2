@@ -14,6 +14,7 @@ export interface Item {
   is_checked: boolean;
   quantity: number;
   unit: string;
+  sort_order: number;
 }
 
 export interface NewItemPayload {

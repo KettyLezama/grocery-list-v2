@@ -31,9 +31,18 @@ export async function ensureSchema() {
       is_recurring INTEGER DEFAULT 0,
       is_checked INTEGER DEFAULT 0,
       quantity INTEGER DEFAULT 1,
-      unit TEXT DEFAULT ''
+      unit TEXT DEFAULT '',
+      sort_order INTEGER DEFAULT 0
     );
   `);
+
+  // Migration: add sort_order to items if the column doesn't exist yet
+  const itemInfo = await db.execute("PRAGMA table_info(items)");
+  const hasSortOrder = itemInfo.rows.some((r) => r.name === "sort_order");
+  if (!hasSortOrder) {
+    await db.execute("ALTER TABLE items ADD COLUMN sort_order INTEGER DEFAULT 0");
+    await db.execute("UPDATE items SET sort_order = id");
+  }
 
   const result = await db.execute("SELECT COUNT(*) as count FROM sections");
   if (Number(result.rows[0].count) === 0) {
@@ -73,5 +82,6 @@ export function rowToItem(row: Row) {
     is_checked: Number(row.is_checked) === 1,
     quantity: Number(row.quantity ?? 1),
     unit: String(row.unit ?? ""),
+    sort_order: Number(row.sort_order ?? 0),
   };
 }

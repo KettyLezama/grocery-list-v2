@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Section } from "@/lib/types";
+import PencilIcon from "../assets/PencilIcon";
 
 interface Props {
   sections: Section[];
@@ -11,7 +12,13 @@ interface Props {
   onClose: () => void;
 }
 
-export default function ManageSectionsModal({ sections, onAdd, onEdit, onDelete, onClose }: Props) {
+export default function ManageSectionsModal({
+  sections,
+  onAdd,
+  onEdit,
+  onDelete,
+  onClose,
+}: Props) {
   const [editingId, setEditingId] = useState<number | null>(null);
   const [editingName, setEditingName] = useState("");
   const [newName, setNewName] = useState("");
@@ -32,7 +39,12 @@ export default function ManageSectionsModal({ sections, onAdd, onEdit, onDelete,
   }
 
   async function handleDelete(section: Section) {
-    if (!confirm(`Delete "${section.name}"? Items in this section will be moved to Other.`)) return;
+    if (
+      !confirm(
+        `Delete "${section.name}"? Items in this section will be moved to Other.`,
+      )
+    )
+      return;
     await onDelete(section.id);
   }
 
@@ -60,7 +72,10 @@ export default function ManageSectionsModal({ sections, onAdd, onEdit, onDelete,
           <div className="modal-body p-0">
             <ul className="list-group list-group-flush">
               {sections.map((section) => (
-                <li key={section.id} className="list-group-item d-flex align-items-center gap-2 py-2">
+                <li
+                  key={section.id}
+                  className="list-group-item d-flex align-items-center gap-2 py-2"
+                >
                   {editingId === section.id ? (
                     <>
                       <input
@@ -96,14 +111,14 @@ export default function ManageSectionsModal({ sections, onAdd, onEdit, onDelete,
                         onClick={() => startEdit(section)}
                         title="Rename section"
                       >
-                        ✏
+                        <PencilIcon />
                       </button>
                       <button
-                        className="btn btn-link btn-sm text-danger p-0"
+                        className="btn btn-link btn-sm p-0"
                         onClick={() => handleDelete(section)}
                         title="Delete section"
                       >
-                        ✕
+                        &times;
                       </button>
                     </>
                   )}
@@ -132,7 +147,11 @@ export default function ManageSectionsModal({ sections, onAdd, onEdit, onDelete,
             </form>
           </div>
           <div className="modal-footer">
-            <button type="button" className="btn btn-secondary" onClick={onClose}>
+            <button
+              type="button"
+              className="btn btn-secondary"
+              onClick={onClose}
+            >
               Done
             </button>
           </div>

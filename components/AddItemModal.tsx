@@ -6,6 +6,7 @@ import { Section, Item, NewItemPayload } from "@/lib/types";
 interface Props {
   sections: Section[];
   editItem?: Item;
+  defaultSectionId?: number | null;
   onAdd: (item: NewItemPayload) => Promise<void>;
   onEdit: (id: number, item: NewItemPayload) => Promise<void>;
   onClose: () => void;
@@ -30,18 +31,20 @@ const UNITS = [
   "jar",
   "bottle",
   "dozen",
+  "carton",
 ];
 
 export default function AddItemModal({
   sections,
   editItem,
+  defaultSectionId,
   onAdd,
   onEdit,
   onClose,
 }: Props) {
   const [name, setName] = useState(editItem?.name ?? "");
   const [sectionId, setSectionId] = useState<number | null>(
-    editItem?.section_id ?? sections[0]?.id ?? null,
+    editItem?.section_id ?? defaultSectionId ?? sections[0]?.id ?? null,
   );
   const [price, setPrice] = useState(
     editItem?.estimated_price != null ? String(editItem.estimated_price) : "",
