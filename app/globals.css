@@ -184,6 +184,12 @@ body {
   position: relative;
 }
 
+@media (hover: none) {
+  .drag-handle {
+    opacity: 0.4;
+  }
+}
+
 /* Recurring Item Badge */
 .recurring-badge {
   background-color: var(--primary-accent-color);
