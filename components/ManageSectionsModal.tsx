@@ -107,18 +107,18 @@ export default function ManageSectionsModal({
                     <>
                       <span className="flex-grow-1">{section.name}</span>
                       <button
-                        className="btn btn-link btn-sm text-secondary p-0"
+                        className="edit-button btn btn-link btn-sm text-secondary p-0"
                         onClick={() => startEdit(section)}
                         title="Rename section"
                       >
                         <PencilIcon />
                       </button>
                       <button
-                        className="btn btn-link btn-sm p-0"
+                        className="delete-button btn btn-sm p-0"
                         onClick={() => handleDelete(section)}
                         title="Delete section"
                       >
-                        &times;
+                        ✕
                       </button>
                     </>
                   )}

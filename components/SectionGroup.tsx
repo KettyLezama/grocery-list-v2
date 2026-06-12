@@ -118,16 +118,10 @@ export default function SectionGroup({
             ⠿
           </span>
         )}
-        <h6
-          className="mb-0 fw-semibold flex-grow-1"
-          style={{ fontSize: "0.85rem" }}
-        >
+        <h6 className="mb-0 fs-6 flex-grow-1" style={{ fontSize: "0.85rem" }}>
           {sectionName}
         </h6>
-        <span
-          className="badge text-secondary border"
-          style={{ fontSize: "0.7rem" }}
-        >
+        <span className="item-count badge" style={{ fontSize: "0.7rem" }}>
           {unchecked.length}/{items.length}
         </span>
       </div>
@@ -164,7 +158,7 @@ export default function SectionGroup({
           </ul>
         </SortableContext>
       </DndContext>
-      <div className="card-footer bg-transparent border-top-0 p-0">
+      <div className="card-footer bg-transparent p-0">
         <button
           className="card-footer__add-item-btn btn btn-link btn-sm text-muted px-3 py-2 text-decoration-none"
           onClick={onAddItem}

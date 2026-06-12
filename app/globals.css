@@ -1,9 +1,11 @@
 :root {
   --bg-color: #f4f6f8;
   --bg-color-nav: #424874;
-  --button-hover-color: #b370b0;
   --primary-color: #d1c8e1;
   --primary-accent-color: #a6b1e1;
+  --button-color: #424874;
+  --button-hover-color: #a6b1e1;
+  --button-text: #ffffff;
 }
 
 * {
@@ -31,11 +33,13 @@ body {
 
 /* Section Cards */
 .section-card {
-  border: 1px solid #e2e6ea;
-  /* border-left: 3px solid var(--primary-accent-color); */
   border-radius: 8px !important;
   box-shadow: 5px 5px 10px 0px darkgray;
   overflow: hidden;
+
+  &.card {
+    border: none;
+  }
 }
 
 .section-card .card-header {
@@ -87,24 +91,67 @@ body {
   opacity: 0.55;
 }
 
-.edit-button {
-  svg {
-    fill: var(--primary-accent-color);
-  }
-
-  &:hover {
-    svg {
-      fill: var(--bg-color-nav);
-    }
-  }
+/* Buttons */
+.btn-primary {
+  background-color: var(--button-color);
+  color: var(--button-text);
+  border: 1px solid var(--button-color);
+  border-radius: 8px;
+  font-weight: 600;
 }
 
-.delete-button {
-  font-size: 20px;
-  color: var(--primary-accent-color);
+.btn-primary:hover {
+  background-color: var(--button-hover-color);
+  border: 1px solid var(--button-hover-color);
+  color: var(--button-text);
+}
 
-  &:hover {
-    color: var(--bg-color-nav);
+.btn:disabled {
+  background-color: var(--button-color);
+  color: var(--button-text);
+  border: 1px solid var(--button-color);
+  border-radius: 8px;
+  font-weight: 600;
+  opacity: 0.5;
+}
+
+.btn-secondary,
+.btn-outline-secondary {
+  background-color: transparent;
+  color: var(--button-color);
+  border: 1px solid var(--button-color);
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.btn-secondary:hover,
+.btn-outline-secondary:hover {
+  background-color: var(--button-color);
+  border: 1px solid var(--button-color);
+  color: var(--button-text);
+}
+
+/* Manage Sections Buttons */
+.list-group-item {
+  .edit-button {
+    svg {
+      fill: var(--primary-accent-color);
+    }
+
+    &:hover {
+      svg {
+        fill: var(--bg-color-nav);
+      }
+    }
+  }
+
+  .delete-button {
+    font-size: 20px;
+    color: var(--primary-accent-color);
+
+    &:hover {
+      color: var(--bg-color-nav);
+    }
   }
 }
 
@@ -145,4 +192,13 @@ body {
   letter-spacing: 0.05em;
   text-transform: uppercase;
   vertical-align: middle;
+}
+
+/* Item Count Label */
+.item-count.badge {
+  background-color: var(--bg-color);
+  color: var(--bg-color-nav);
+  font-size: 0.75rem;
+  font-weight: 700;
+  opacity: 0.75;
 }
